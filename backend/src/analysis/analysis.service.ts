@@ -58,7 +58,25 @@ export class AnalysisService {
         [YOLO_SCRIPT, "--weights", YOLO_WEIGHTS, "--image", inputPath],
         { windowsHide: true, maxBuffer: 32 * 1024 * 1024 },
       );
-      const result = JSON.parse(stdout) as YoloOutput;
+      // Python libraries can print warnings before the detector's JSON result.
+      // Parse the last valid JSON line instead of the entire stdout stream.
+      const jsonLine = stdout
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .reverse()
+        .find((line) => {
+          if (!line) return false;
+          try {
+            JSON.parse(line);
+            return true;
+          } catch {
+            return false;
+          }
+        });
+      if (!jsonLine) {
+        throw new Error(`YOLO did not return JSON. Output: ${stdout.slice(0, 500)}`);
+      }
+      const result = JSON.parse(jsonLine) as YoloOutput;
       const detections = Array.isArray(result.detections) ? result.detections : [];
       const width = Number(result.width);
       const height = Number(result.height);
