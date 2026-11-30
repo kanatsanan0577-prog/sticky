@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client-pg"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  INSPECTOR
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  password     String
+  role         Role       @default(INSPECTOR)
+  refreshToken String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  analyses     Analysis[]
+}
+
+model Analysis {
+  id         String   @id @default(cuid())
+  imageName  String
+  modelName  String
+  confidence Float
+  notes      String?
+  zones      Zone[]
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Zone {
+  id          String    @id @default(cuid())
+  analysisId  String?
+  name        String
+  area        String
+  trapCount   Int
+  insectCount Int
+  riskLevel   RiskLevel
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  analysis    Analysis? @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model InsectAnalysis {
+  id                String            @id @default(uuid()) @db.Uuid
+  imageName         String
+  imageMimeType     String            @default("image/jpeg")
+  imageSize         BigInt            @default(0)
+  imageData         Bytes
+  zone              String?
+  trapId            String?
+  modelName         String            @default("small-insect-tiles-10")
+  quantity          Int               @default(0)
+  averageConfidence Float             @default(0.0)
+  createdAt         DateTime          @default(now()) @db.Timestamptz(6)
+  detections        InsectDetection[]
+
+  @@index([createdAt(sort: Desc)])
+}
+
+model InsectDetection {
+  id             String         @id @default(uuid()) @db.Uuid
+  analysisId     String         @db.Uuid
+  classId        Int            @default(0)
+  className      String         @default("small_insect")
+  confidence     Float
+  bbox           Json
+  createdAt      DateTime       @default(now()) @db.Timestamptz(6)
+  analysis       InsectAnalysis @relation(fields: [analysisId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([analysisId])
+}
+
+model Trap {
+  id        String   @id
+  name      String?
+  zone      String
+  location  String?
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([zone])
+}

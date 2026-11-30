@@ -1,0 +1,24 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/0_03z5gw5e7u9.js","/_next/static/chunks/22i43cg4l4-dq.js"],""]
+3:I[97367,["/_next/static/chunks/0_03z5gw5e7u9.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[97367,["/_next/static/chunks/0_03z5gw5e7u9.js"],"ViewportBoundary"]
+9:I[97367,["/_next/static/chunks/0_03z5gw5e7u9.js"],"MetadataBoundary"]
+a:I[27201,["/_next/static/chunks/0_03z5gw5e7u9.js"],"IconMark"]
+c:I[39756,["/_next/static/chunks/0_03z5gw5e7u9.js"],"default"]
+d:I[37457,["/_next/static/chunks/0_03z5gw5e7u9.js"],"default"]
+10:I[7786,["/_next/static/chunks/0_03z5gw5e7u9.js"],"AuthProvider"]
+:HL["/_next/static/chunks/2f3gq9htm00lj.css","style"]
+7:X
+f:X
+f:C
+0:{"buildId":"DdyT2VSl5cuCXpx2PVYqg","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"style":{"display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center","minHeight":"100vh","fontFamily":"sans-serif"},"children":[["$","h2",null,{"children":"404 - ไม่พบหน้าที่ต้องการ"}],["$","p",null,{"children":"ไม่พบหน้าที่คุณกำลังค้นหา"}],["$","$L2",null,{"href":"/","style":{"color":"#1f7a4d","textDecoration":"underline","marginTop":"16px"},"children":"กลับสู่หน้าหลัก"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/22i43cg4l4-dq.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"PestScan AI | ระบบตรวจสอบแมลงศัตรูพืช"}],["$","meta","1",{"name":"description","content":"ระบบวิเคราะห์และตรวจสอบแมลงศัตรูพืชในโรงงานด้วย AI"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$La","3",{}]]}]}]}],null]}],"isPartial":"$@b","staleTime":"$7","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}]}]]}],"isPartial":"$@e","staleTime":"$7","varyParams":"$f"},{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2f3gq9htm00lj.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0_03z5gw5e7u9.js","async":true}]],["$","html",null,{"lang":"th","children":["$","body",null,{"children":["$","$L10",null,{"children":["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}],"notFound":[["$","div",null,{"style":{"display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center","minHeight":"100vh","fontFamily":"sans-serif"},"children":[["$","h2",null,{"children":"404 - ไม่พบหน้าที่ต้องการ"}],["$","p",null,{"children":"ไม่พบหน้าที่คุณกำลังค้นหา"}],["$","$L2",null,{"href":"/","style":{"color":"#1f7a4d","textDecoration":"underline","marginTop":"16px"},"children":"กลับสู่หน้าหลัก"}]]}],[]]}]}]}]}]]}],"isPartial":"$@11","staleTime":"$7","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@12","rootVaryParams":null,"needsRuntimeRequest":"$@13"}
+5:null
+7:300
+13:true
+7:C
+12:0
+b:"$undefined"
+e:"$undefined"
+11:"$undefined"
+6:"$undefined"
